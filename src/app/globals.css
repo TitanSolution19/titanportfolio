@@ -1,0 +1,36 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+html { scroll-behavior: smooth; }
+
+/* Base background on html so it covers everything */
+html, body { background: #0D1117; color: #E6EDF3; }
+body { overflow-x: hidden; }
+
+/* Hide native cursor on pointer devices — ONLY after JS loads
+   We do this via class added by JS instead of global CSS
+   so it doesn't break on SSR/mobile */
+.cursor-active * { cursor: none !important; }
+
+::selection { background: #F5793B; color: #0D1117; }
+
+::-webkit-scrollbar { width: 3px; }
+::-webkit-scrollbar-track { background: #0D1117; }
+::-webkit-scrollbar-thumb { background: rgba(245,121,59,0.4); border-radius: 2px; }
+::-webkit-scrollbar-thumb:hover { background: #F5793B; }
+
+:focus-visible { outline: 2px solid #F5793B; outline-offset: 3px; }
+
+@keyframes pageIn {
+  from { opacity: 0; }
+  to   { opacity: 1; }
+}
+body { animation: pageIn 0.35s ease both; }
+
+@keyframes dash { to { stroke-dashoffset: -22; } }
+.flow-dash { animation: dash 1.2s linear infinite; }
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after { animation-duration: .01ms !important; transition-duration: .01ms !important; }
+}
